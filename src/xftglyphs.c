@@ -301,6 +301,7 @@ _scaled_fill_xrender_bitmap( FT_Bitmap*	target,
 	    {
 		int sample_x, sample_y;
 		int bgra[4] = {};
+		int i;
 		for (sample_y = - sampling_height; sample_y < sampling_height + 1; ++sample_y)
 		{
 		    int src_y = CLAMP(vector.y + sample_y, 0, source->rows - 1);
@@ -308,12 +309,12 @@ _scaled_fill_xrender_bitmap( FT_Bitmap*	target,
 		    for (sample_x = - sampling_width; sample_x < sampling_width + 1; ++sample_x)
 		    {
 			int src_x = CLAMP(vector.x + sample_x, 0, source->width - 1);
-			for (int i = 0; i < 4; ++i)
+			for (i = 0; i < 4; ++i)
 			    bgra[i] += src[src_x * 4 + i];
 		    }
 		}
 
-		for (int i = 0; i < 4; ++i)
+		for (i = 0; i < 4; ++i)
 		    dst_line[4 * x + i] = bgra[i] / sample_count;
 		break;
 	    }
