@@ -69,7 +69,7 @@
 .el       .ds '' ''
 .TH Xft __libmansuffix__ __vendorversion__ "X Version 11"
 .SH NAME
- Xft \- X FreeType interface library
+Xft \- X FreeType interface library
 .SH DESCRIPTION
 .B Xft
 is a simple library designed to interface the FreeType rasterizer with the X
