@@ -219,6 +219,7 @@ family use
 to draw into X Rendering Extension
 .B Picture
 structures.
+.IP
 .B Note:
 .BR XftDrawGlyphs (),
 the
@@ -326,8 +327,8 @@ The X drawable associated with an
 .B XftDraw
 can be changed with
 .BR XftDrawChange ().
-.BR XftDraw s
-are internally allocated and freed by
+.B XftDraw
+objects are internally allocated and freed by
 .BR Xft ;
 the programmer does not ordinarily need to allocate or free storage
 for them.
@@ -339,7 +340,7 @@ The X
 .BR Colormap ,
 and
 .B Visual
-of an
+properties of an
 .B XftDraw
 can be queried with
 .BR XftDrawDisplay (),
@@ -348,23 +349,40 @@ can be queried with
 and
 .BR XftDrawVisual (),
 respectively.
+.IP
+Several functions use
+.B XftDraw
+objects:
+.BR XftDrawCharFontSpec (),
+.BR XftDrawCharSpec (),
+.BR XftDrawGlyphFontSpec (),
+.BR XftDrawGlyphSpec (),
+.BR XftDrawGlyphs (),
+.BR XftDrawRect (),
+.BR XftDrawSetClip (),
+.BR XftDrawSetClipRectangles (),
+.BR XftDrawSetSubwindowMode (),
+and the
+.BR XftDrawString *()
+family.
+.IP
 The X Rendering Extension
 .B Picture
 associated with an
 .B XftDraw
 is returned by
-.BR XftDrawPicture ().
-.\" XftDrawSrcPicture
-.\" XftDrawGlyphs
-.\" XftDrawString*
-.\" XftDrawCharSpec
-.\" XftDrawCharFontSpec
-.\" XftDrawGlyphSpec
-.\" XftDrawGlyphFontSpec
-.\" XftDrawRect
-.\" XftDrawSetClip
-.\" XftDrawSetClipRectangles
-.\" XftDrawSetSubwindowMode
+.BR XftDrawPicture (),
+and
+.BR XftDrawSrcPicture ().
+It is used by
+.BR XftCharFontSpecRender (),
+.BR XftCharSpecRender (),
+.BR XftGlyphFontSpecRender (),
+.BR XftGlyphRender (),
+.BR XftGlyphSpecRender (),
+and the
+.BR XftTextRender *()
+family.
 .TP
 .B XftCharSpec
 .QS
@@ -378,8 +396,11 @@ typedef struct _XftCharSpec {
 The
 .B FcChar32
 data type is defined by the Fontconfig library.
-.\" XftDrawCharSpec
-.\" XftCharSpecRender
+.B XftCharSpec
+is used by
+.BR XftDrawCharSpec (),
+and
+.BR XftCharSpecRender ().
 .TP
 .B XftCharFontSpec
 .QS
@@ -394,8 +415,6 @@ typedef struct _XftCharFontSpec {
 The
 .B FcChar32
 data type is defined by the Fontconfig library.
-.\" XftDrawCharFontSpec
-.\" XftCharFontSpecRender
 .TP
 .B XftGlyphSpec
 .QS
@@ -409,8 +428,6 @@ typedef struct _XftGlyphSpec {
 The
 .B FT_UInt
 data type is defined by the FreeType library.
-.\" XftDrawGlyphSpec
-.\" XftGlyphSpecRender
 .TP
 .B XftGlyphFontSpec
 .QS
@@ -425,8 +442,6 @@ typedef struct _XftGlyphFontSpec {
 The
 .B FT_UInt
 data type is defined by the FreeType library.
-.\" XftDrawGlyphFontSpec
-.\" XftGlyphFontSpecRender
 .SH FUNCTIONS
 .SS "Opening and Matching Fonts"
 .PS
@@ -691,7 +706,7 @@ data types are defined by the X11 library.
 .PE
 .B XftDrawCreateBitmap
 behaves as
-.BR XftDrawCreate ,
+.BR XftDrawCreate (),
 except it uses an X pixmap of color depth 1 instead of an X drawable.
 The
 .B Pixmap
@@ -705,7 +720,7 @@ data type is defined by the X11 library.
 .PE
 .B XftDrawCreateAlpha
 behaves as
-.BR XftDrawCreate ,
+.BR XftDrawCreate (),
 except it uses an X pixmap of color depth
 .I depth
 instead of an X drawable.
@@ -744,7 +759,7 @@ returns the X drawable associated with the Xft draw object
 \fBColormap\fP \fBXftDrawColormap\fP (
 	\fBXftDraw\fP	*\fIdraw\fP);
 .PE
-.B XftDrawColormap
+.BR XftDrawColormap ()
 returns the colormap associated with the Xft draw object
 .IR draw .
 .PP
