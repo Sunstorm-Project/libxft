@@ -94,7 +94,7 @@ CLEANFILES = $(libman_DATA) $(Xft_sources)
 SUFFIXES = .$(LIB_MAN_SUFFIX) .man
 
 $(Xft_sources) :
-	$(AM_V_GEN)echo ".so man$(LIB_MAN_SUFFIX)/Xft.$(LIB_MAN_SUFFIX).gz" | gzip -c > $@
+	$(AM_V_GEN)echo ".so man__libmansuffix__/Xft.__libmansuffix__" > $@
 
 # String replacements in MAN_SUBSTS now come from xorg-macros.m4 via configure
 .man.$(LIB_MAN_SUFFIX):
