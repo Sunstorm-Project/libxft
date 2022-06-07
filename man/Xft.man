@@ -130,8 +130,7 @@ version constants might be used:
 .\" XFT_NMISSING            used in xftcore.c, xftextent.c, xftglyphs.c,
 .\"                                 xftrender.c
 .SH "DATA TYPES"
-.TP
-.B XftFont
+.SS XftFont
 .QS
 typedef struct _XftFont {
 	int	 ascent;
@@ -142,7 +141,7 @@ typedef struct _XftFont {
 	FcPattern	*pattern;
 } XftFont;
 .QE
-.IP
+.PP
 An
 .B XftFont
 is the primary data structure of interest to programmers using
@@ -154,8 +153,7 @@ The
 and
 .B FcPattern
 data types are defined by the Fontconfig library.
-.TP
-.B ""
+.PP
 .BR XftFont s
 are populated with any of
 .BR XftFontOpen (),
@@ -177,8 +175,7 @@ are internally allocated, reference-counted, and freed by
 .BR Xft ;
 the programmer does not ordinarily need to allocate or free storage
 for them.
-.TP
-.B ""
+.PP
 .BR XftDrawGlyphs (),
 the
 .BR XftDrawString *()
@@ -192,15 +189,13 @@ to render text to an
 .B XftDraw
 object, which may correspond to either a core X drawable or an X
 Rendering Extension drawable.
-.TP
-.B ""
+.PP
 .BR XftGlyphExtents ()
 and the
 .BR XftTextExtents *()
 family are used to determine the extents (maximum dimensions) of an
 .BR XftFont .
-.TP
-.B ""
+.PP
 An
 .BR XftFont 's
 glyph or character coverage can be determined with
@@ -211,8 +206,7 @@ or
 returns the
 .BR XftFont -specific
 character index corresponding to a given Unicode codepoint.
-.TP
-.B ""
+.PP
 .BR XftGlyphRender (),
 .BR XftGlyphSpecRender (),
 .BR XftCharSpecRender (),
@@ -223,7 +217,7 @@ family use
 to draw into X Rendering Extension
 .B Picture
 structures.
-.IP
+.PP
 .B Note:
 .BR XftDrawGlyphs (),
 the
@@ -238,7 +232,7 @@ availability of the X Rendering Extension on the X server.
 .\" would any external users want them?  -- BR, 2005-04-02
 .\" .BR XftLockFace()
 .\" .BR XftUnlockFace()
-.TP
+.SS
 .B XftFontInfo
 is an opaque object that stores information about a font.
 .B XftFontInfo
@@ -253,8 +247,7 @@ objects are internally allocated and freed by
 .BR Xft ;
 the programmer does not ordinarily need to allocate or free storage
 for them.
-.TP
-.B ""
+.PP
 Each
 .B XftFontInfo
 structure in use is associated with a unique identifier, which can be
@@ -266,7 +259,7 @@ can be opened based on
 .B XftFontInfo
 data with
 .BR XftFontOpenInfo ().
-.TP
+.SS
 .B XftColor
 .QS
 typedef struct _XftColor {
@@ -274,7 +267,7 @@ typedef struct _XftColor {
 	XRenderColor	 color;
 } XftColor;
 .QE
-.IP
+.PP
 An
 .B XftColor
 object permits text and other items to be rendered in a particular
@@ -282,8 +275,7 @@ color (or the closest approximation offered by the X visual in use).
 The
 .B XRenderColor
 data type is defined by the X Render Extension library.
-.TP
-.B ""
+.PP
 .BR XftColorAllocName ()
 and
 .BR XftColorAllocValue ()
@@ -293,8 +285,7 @@ initialize the members of
 .BR XftColorFree ()
 instructs the X server to free the color currently allocated for an
 .BR XftColor .
-.TP
-.B ""
+.PP
 Once an
 .B XftColor
 has been initialized,
@@ -310,12 +301,11 @@ family,
 and
 .BR XftDrawRect ()
 may be used to draw various objects using it.
-.TP
+.SS
 .B XftDraw
 is an opaque object which holds information used to render to an X drawable
 using either the core protocol or the X Rendering extension.
-.TP
-.B ""
+.PP
 .B XftDraw
 objects are created with any of
 .BR XftDrawCreate ()
@@ -336,8 +326,7 @@ objects are internally allocated and freed by
 .BR Xft ;
 the programmer does not ordinarily need to allocate or free storage
 for them.
-.TP
-.B ""
+.PP
 The X
 .BR Display ,
 .BR Drawable ,
@@ -353,7 +342,7 @@ can be queried with
 and
 .BR XftDrawVisual (),
 respectively.
-.IP
+.PP
 Several functions use
 .B XftDraw
 objects:
@@ -369,7 +358,7 @@ objects:
 and the
 .BR XftDrawString *()
 family.
-.IP
+.PP
 The X Rendering Extension
 .B Picture
 associated with an
@@ -387,7 +376,7 @@ It is used by
 and the
 .BR XftTextRender *()
 family.
-.TP
+.SS
 .B XftCharSpec
 .QS
 typedef struct _XftCharSpec {
@@ -396,7 +385,7 @@ typedef struct _XftCharSpec {
 	short	 y;
 } XftCharSpec;
 .QE
-.IP
+.PP
 The
 .B FcChar32
 data type is defined by the Fontconfig library.
@@ -405,7 +394,7 @@ is used by
 .BR XftDrawCharSpec (),
 and
 .BR XftCharSpecRender ().
-.TP
+.SS
 .B XftCharFontSpec
 .QS
 typedef struct _XftCharFontSpec {
@@ -415,11 +404,11 @@ typedef struct _XftCharFontSpec {
 	short	 y;
 } XftCharFontSpec;
 .QE
-.IP
+.PP
 The
 .B FcChar32
 data type is defined by the Fontconfig library.
-.TP
+.SS
 .B XftGlyphSpec
 .QS
 typedef struct _XftGlyphSpec {
@@ -428,12 +417,11 @@ typedef struct _XftGlyphSpec {
 	short	  y;
 } XftGlyphSpec;
 .QE
-.IP
+.PP
 The
 .B FT_UInt
 data type is defined by the FreeType library.
-.TP
-.B XftGlyphFontSpec
+.SS XftGlyphFontSpec
 .QS
 typedef struct _XftGlyphFontSpec {
 	XftFont	*font;
@@ -442,7 +430,7 @@ typedef struct _XftGlyphFontSpec {
 	short	 y;
 } XftGlyphFontSpec;
 .QE
-.IP
+.PP
 The
 .B FT_UInt
 data type is defined by the FreeType library.
@@ -457,13 +445,13 @@ That is usually done as a side-effect of opening a font.
 When
 .B Xft
 initializes, it collects information about the display,
-and stores some of that information in a FontConfig pattern
+and stores some of that information in a Fontconfig pattern
 (essentially a collection of properties with typed values).
 The calling application can modify that pattern
 to change the library's behavior.
 .PP
 Not all of the collected information is stored in a pattern.
-The remainer is stored in internal data structures.
+The remainder is stored in internal data structures.
 .B Xft
 makes some of that available to the application via functions.
 .PS
