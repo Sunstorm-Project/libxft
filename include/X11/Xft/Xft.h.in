@@ -434,6 +434,9 @@ XftListFonts (Display	*dpy,
 FcPattern
 *XftNameParse (_Xconst char *name);
 
+FcBool
+XftNameUnparse (FcPattern *pat, char *dest, int len);
+
 /* xftrender.c */
 void
 XftGlyphRender (Display		*dpy,

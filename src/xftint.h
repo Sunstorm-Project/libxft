@@ -316,7 +316,6 @@ FcResult XftPatternGetBool (FcPattern *p, _Xconst char *object, int id, FcBool *
 FcPattern *XftPatternDuplicate (FcPattern *orig);
 FcPattern *XftPatternVaBuild (FcPattern *orig, va_list va);
 FcPattern *XftPatternBuild (FcPattern *orig, ...);
-FcBool XftNameUnparse (FcPattern *pat, char *dest, int len);
 FcBool XftGlyphExists (Display *dpy, XftFont *font, FcChar32 ucs4);
 FcObjectSet *XftObjectSetCreate (void);
 Bool XftObjectSetAdd (FcObjectSet *os, _Xconst char *object);
