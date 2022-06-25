@@ -290,6 +290,12 @@ extern XftDisplayInfo	*_XftDisplayInfo;
 #define XFT_MEM_GLYPH	3
 #define XFT_MEM_NUM	4
 
+#define AllocTypedArray(n,type)         malloc ((size_t)(n) * sizeof (type))
+#define AllocUIntArray(n)               AllocTypedArray(n, FT_UInt)
+#define AllocGlyphElt8Array(n)          AllocTypedArray(n, XGlyphElt8)
+#define AllocGlyphSpecArray(n)          AllocTypedArray(n, XftGlyphSpec)
+#define AllocGlyphFontSpecArray(n)      AllocTypedArray(n, XftGlyphFontSpec)
+
 /* xftcore.c */
 void
 XftRectCore (XftDraw		*draw,
