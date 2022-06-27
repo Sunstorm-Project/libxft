@@ -87,7 +87,7 @@ _XftGetFaceFile (FT_Face face)
     f = malloc (sizeof (XftFtFile));
     if (!f)
 	return NULL;
-    XftMemAlloc (XFT_MEM_FILE, sizeof(XftFtFile));
+    XftMemAlloc (XFT_MEM_FILE, sizeof (XftFtFile));
     f->next = NULL;
 
     f->ref = 1;
@@ -385,7 +385,7 @@ XftFontInfoFill (Display *dpy, _Xconst FcPattern *pattern, XftFontInfo *fi)
      * hash or XftFontInfoEqual().
      */
 
-    memset (fi, '\0', sizeof(*fi));
+    memset (fi, '\0', sizeof (*fi));
 
     /*
      * Find the associated file
@@ -999,9 +999,13 @@ XftFontOpenInfo (Display	*dpy,
     /*
      * Glyph memory management fields
      */
-    font->glyph_memory = 0;
+    font->glyph_memory     = 0;
     font->max_glyph_memory = (unsigned long)max_glyph_memory;
-    font->use_free_glyphs = info->use_free_glyphs;
+    font->track_mem_usage  = info->track_mem_usage;
+    font->use_free_glyphs  = info->use_free_glyphs;
+    font->sizeof_glyph     = (font->track_mem_usage
+    			      ? sizeof(XftGlyphUsage)
+			      : sizeof(XftGlyph));
 
     _XftUnlockFile (fi->file);
 

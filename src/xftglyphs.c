@@ -662,7 +662,7 @@ XftFontLoadGlyphs (Display	    *dpy,
 	 */
 	glyph = (Glyph) glyphindex;
 
-	xftg->glyph_memory = (size_t)size + sizeof (XftGlyph);
+	xftg->glyph_memory = (size_t)size + font->sizeof_glyph;
 	if (font->format)
 	{
 	    if (!font->glyphset)
@@ -764,7 +764,7 @@ XftFontUnloadGlyphs (Display		*dpy,
 		info->glyph_memory -= xftg->glyph_memory;
 	}
 	free (xftg);
-	XftMemFree (XFT_MEM_GLYPH, sizeof (XftGlyph));
+	XftMemFree (XFT_MEM_GLYPH, font->sizeof_glyph);
 	font->glyphs[glyphindex] = NULL;
     }
     if (font->glyphset && nused)
@@ -790,10 +790,10 @@ XftFontCheckGlyph (Display	*dpy,
     {
 	if (!xftg)
 	{
-	    xftg = (XftGlyph *) malloc (sizeof (XftGlyph));
+	    xftg = malloc (font->sizeof_glyph);
 	    if (!xftg)
 		return FcFalse;
-	    XftMemAlloc (XFT_MEM_GLYPH, sizeof (XftGlyph));
+	    XftMemAlloc (XFT_MEM_GLYPH, font->sizeof_glyph);
 	    xftg->bitmap = NULL;
 	    xftg->glyph_memory = 0;
 	    font->glyphs[glyph] = xftg;

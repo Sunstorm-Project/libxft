@@ -48,10 +48,10 @@ static struct {
     int	    free_count;
     size_t  free_mem;
 } XftInUse[XFT_MEM_NUM] = {
-    { "XftDraw",   0, 0, 0, 0 },
-    { "XftFont",   0, 0, 0, 0 },
-    { "XftFtFile", 0, 0, 0, 0 },
-    { "XftGlyph",  0, 0, 0, 0 },
+    { "XftDraw",   0, 0, 0, 0 },	/* XFT_MEM_DRAW */
+    { "XftFont",   0, 0, 0, 0 },	/* XFT_MEM_FONT */
+    { "XftFtFile", 0, 0, 0, 0 },	/* XFT_MEM_FILE */
+    { "XftGlyph",  0, 0, 0, 0 },	/* XFT_MEM_GLYPH */
 };
 
 static int  XftAllocCount;
@@ -69,14 +69,14 @@ XftMemReport (void)
 {
     int	i;
     printf ("Xft Memory Usage:\n");
-    printf ("\t   Which       Alloc           Free\n");
-    printf ("\t           count   bytes   count   bytes\n");
+    printf ("\t    Which       Alloc           Free\n");
+    printf ("\t            count   bytes   count   bytes\n");
     for (i = 0; i < XFT_MEM_NUM; i++)
-	printf ("\t%8.8s%8d%8lu%8d%8lu\n",
+	printf ("\t%9.9s%8d%8lu%8d%8lu\n",
 		XftInUse[i].name,
 		XftInUse[i].alloc_count, (unsigned long) XftInUse[i].alloc_mem,
 		XftInUse[i].free_count, (unsigned long) XftInUse[i].free_mem);
-    printf ("\t%8.8s%8d%8lu%8d%8lu\n",
+    printf ("\t%9.9s%8d%8lu%8d%8lu\n",
 	    "Total",
 	    XftAllocCount, (unsigned long) XftAllocMem,
 	    XftFreeCount, (unsigned long) XftFreeMem);
