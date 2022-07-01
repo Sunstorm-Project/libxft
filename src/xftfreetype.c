@@ -779,7 +779,7 @@ XftFontOpenInfo (Display	*dpy,
     size_t		alloc_size;
     int			ascent, descent, height;
     int			i;
-    int			num_glyphs;
+    FT_UInt		num_glyphs;
 
     if (!info)
 	return NULL;
@@ -878,7 +878,7 @@ XftFontOpenInfo (Display	*dpy,
      * Sometimes the glyphs are numbered 1..n, other times 0..n-1,
      * accept either numbering scheme by making room in the table
      */
-    num_glyphs = (int)face->num_glyphs + 1;
+    num_glyphs = (FT_UInt)face->num_glyphs + 1;
     alloc_size = (sizeof (XftFontInt) +
 		  (size_t)num_glyphs * sizeof (XftGlyph *) +
 		  hash_value * sizeof (XftUcsHash));
@@ -979,6 +979,11 @@ XftFontOpenInfo (Display	*dpy,
     font->glyphs = (XftGlyph **) (font + 1);
     memset (font->glyphs, '\0', (size_t)num_glyphs * sizeof (XftGlyph *));
     font->num_glyphs = num_glyphs;
+    /*
+     * Memory-usage tracking
+     */
+    font->newest = FT_UINT_MAX;
+    font->total_inuse = 0;
     /*
      * Unicode hash table information
      */

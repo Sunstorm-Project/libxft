@@ -39,7 +39,7 @@ _XftFontValidateMemory (Display *dpy _X_UNUSED, XftFont *public)
     XftGlyph	    *xftg;
 
     glyph_memory = 0;
-    for (glyphindex = 0; glyphindex < (FT_UInt) font->num_glyphs; glyphindex++)
+    for (glyphindex = 0; glyphindex < font->num_glyphs; glyphindex++)
     {
 	xftg = font->glyphs[glyphindex];
 	if (xftg)
@@ -714,6 +714,31 @@ XftFontLoadGlyphs (Display	    *dpy,
 	if (XftDebug() & XFT_DBG_CACHEV)
 	    printf ("Caching glyph 0x%x size %ld\n", glyphindex,
 		    xftg->glyph_memory);
+
+	if (font->track_mem_usage) {
+	    XftGlyphUsage *xnew = (XftGlyphUsage *) xftg;
+
+	    if (font->newest == FT_UINT_MAX) {
+		xnew->older = glyphindex;
+	        xnew->newer = glyphindex;
+	    } else {
+		XftGlyphUsage *xold;
+
+		xold = (XftGlyphUsage *) font->glyphs[font->newest];
+
+		xnew->older = font->newest;
+		xnew->newer = xold->newer;
+		xold->newer = glyphindex;
+		if (XftDebug() & XFT_DBG_CACHEV)
+		    printf("alloc %p NEW %d.%d, OLD %d.%d\n", xnew,
+			    xnew->older, xnew->newer,
+			    xold->older, xold->newer);
+	    }
+
+	    font->newest = glyphindex;
+	    font->total_inuse++;
+	    // FIXME - validate
+	}
     }
     if (bufBitmap != bufLocal)
 	free (bufBitmap);
@@ -763,6 +788,38 @@ XftFontUnloadGlyphs (Display		*dpy,
 	    if (info)
 		info->glyph_memory -= xftg->glyph_memory;
 	}
+
+	if (font->track_mem_usage) {
+	    XftGlyphUsage *xuse = (XftGlyphUsage *) xftg;
+	    XftGlyphUsage *xtmp;
+
+	    if (XftDebug() & XFT_DBG_CACHEV)
+		printf("free %p USE %d.%d\n", xuse, xuse->older, xuse->newer);
+
+	    if (xuse->older != FT_UINT_MAX) {
+		xtmp = (XftGlyphUsage *) font->glyphs[xuse->older];
+		if (xtmp != NULL) {
+		    /* update link around to oldest glyph */
+		    xtmp->newer = xuse->newer;
+		}
+		if (font->newest == glyphindex)
+		    font->newest = xuse->older;
+	    }
+	    if (xuse->newer != FT_UINT_MAX) {
+		xtmp = (XftGlyphUsage *) font->glyphs[xuse->newer];
+		if (xtmp != NULL) {
+		    /* update link around to newest glyph */
+		    xtmp->older = xuse->older;
+		}
+	    }
+	    if (font->total_inuse) {
+		font->total_inuse--;
+	    } else {
+		fprintf (stderr, "Xft: glyph count error\n");
+	    }
+	    // FIXME - validate
+	}
+
 	free (xftg);
 	XftMemFree (XFT_MEM_GLYPH, font->sizeof_glyph);
 	font->glyphs[glyphindex] = NULL;
@@ -783,7 +840,7 @@ XftFontCheckGlyph (Display	*dpy,
     XftGlyph	    *xftg;
     int		    n;
 
-    if (glyph >= (FT_UInt) font->num_glyphs)
+    if (glyph >= font->num_glyphs)
 	return FcFalse;
     xftg = font->glyphs[glyph];
     if (!xftg || (need_bitmaps && !xftg->glyph_memory))
@@ -794,9 +851,16 @@ XftFontCheckGlyph (Display	*dpy,
 	    if (!xftg)
 		return FcFalse;
 	    XftMemAlloc (XFT_MEM_GLYPH, font->sizeof_glyph);
+
 	    xftg->bitmap = NULL;
 	    xftg->glyph_memory = 0;
 	    font->glyphs[glyph] = xftg;
+
+	    if (font->track_mem_usage) {
+		XftGlyphUsage *xuse = (XftGlyphUsage *) xftg;
+		xuse->older = FT_UINT_MAX;
+		xuse->newer = FT_UINT_MAX;
+	    }
 	}
 	n = *nmissing;
 	missing[n++] = glyph;
@@ -894,7 +958,7 @@ _XftFontUncacheGlyph (Display *dpy, XftFont *pub)
 
     if (XftDebug() & XFT_DBG_CACHE)
 	_XftFontValidateMemory (dpy, pub);
-    for (glyphindex = 0; glyphindex < (FT_UInt) font->num_glyphs; glyphindex++)
+    for (glyphindex = 0; glyphindex < font->num_glyphs; glyphindex++)
     {
 	xftg = font->glyphs[glyphindex];
 	if (xftg)

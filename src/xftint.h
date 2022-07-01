@@ -173,7 +173,7 @@ typedef struct _XftFontInt {
      * This array follows the font in memory
      */
     XftGlyph		**glyphs;
-    int			num_glyphs;	/* size of glyphs/bitmaps arrays */
+    FT_UInt		num_glyphs;	/* size of glyphs/bitmaps arrays */
     /*
      * Hash table to get from Unicode value to glyph ID
      * This array follows the glyphs in memory
@@ -192,6 +192,8 @@ typedef struct _XftFontInt {
     unsigned long	glyph_memory;
     unsigned long	max_glyph_memory;
     unsigned            sizeof_glyph;	/* sizeof(XftGlyph) or XftGlyphUsage */
+    FT_UInt		newest;		/* index, for tracking usage */
+    FT_UInt		total_inuse;	/* total, for verifying usage */
     FcBool		track_mem_usage;   /* Use XftGlyphUsage */
     FcBool		use_free_glyphs;   /* Use XRenderFreeGlyphs */
 } XftFontInt;
