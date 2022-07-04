@@ -49,7 +49,7 @@ _XftFontValidateMemory (Display *dpy _X_UNUSED, XftFont *public)
 	}
     }
     if (glyph_memory != font->glyph_memory)
-	printf ("Font glyph cache incorrect has %ld bytes, should have %ld\n",
+	printf ("Font glyph cache incorrect has %lu bytes, should have %lu\n",
 		font->glyph_memory, glyph_memory);
 }
 
@@ -666,7 +666,7 @@ XftFontLoadGlyphs (Display	    *dpy,
 		    {
 			for (x = 0; x < width * 8; x++)
 			{
-			    printf ("%c", line[x>>3] & (1 << (x & 7)) ? '#' : ' ');
+			    printf ("%c", (line[x>>3] & (1 << (x & 7))) ? '#' : ' ');
 			}
 		    }
 		    printf ("|\n");
@@ -775,7 +775,7 @@ XftFontLoadGlyphs (Display	    *dpy,
 	if (XftDebug() & XFT_DBG_CACHE)
 	    _XftFontValidateMemory (dpy, pub);
 	if (XftDebug() & XFT_DBG_CACHEV)
-	    printf ("Caching glyph 0x%x size %ld\n", glyphindex,
+	    printf ("Caching glyph 0x%x size %lu\n", glyphindex,
 		    xftg->glyph_memory);
 
 	if (font->track_mem_usage) {
@@ -785,7 +785,8 @@ XftFontLoadGlyphs (Display	    *dpy,
 		xuse->older = glyphindex;
 	        xuse->newer = glyphindex;
 		if (XftDebug() & XFT_DBG_USAGE)
-		    printf("alloc %p -> %d: %p USE %d.%d\n", font, glyphindex,
+		    printf("alloc %p -> %d: %p USE %d.%d\n",
+			    (void *) font, glyphindex,
 			    (void *) xuse, xuse->older, xuse->newer);
 	    } else {
 		XftGlyphUsage *xnew;
@@ -803,7 +804,7 @@ XftFontLoadGlyphs (Display	    *dpy,
 		xold->older = glyphindex;
 		if (XftDebug() & XFT_DBG_USAGE)
 		    printf("alloc %p -> %d: %p USE %d.%d, %p NEW %d.%d %p OLD %d.%d\n",
-			    font, glyphindex,
+			    (void *) font, glyphindex,
 			    (void *) xuse, xuse->older, xuse->newer,
 			    (void *) xnew, xnew->older, xnew->newer,
 			    (void *) xold, xold->older, xold->newer);
@@ -843,7 +844,7 @@ XftFontUnloadGlyphs (Display		*dpy,
 	if (xftg->glyph_memory)
 	{
 	    if (XftDebug() & XFT_DBG_CACHEV)
-		printf ("Uncaching glyph 0x%x size %ld\n",
+		printf ("Uncaching glyph 0x%x size %lu\n",
 			glyphindex, xftg->glyph_memory);
 	    if (font->format)
 	    {
@@ -873,7 +874,7 @@ XftFontUnloadGlyphs (Display		*dpy,
 
 	    if (XftDebug() & XFT_DBG_USAGE)
 		printf("free %p -> %p USE %d.%d\n",
-		       font, (void *) xuse, xuse->older, xuse->newer);
+		       (void *) font, (void *) xuse, xuse->older, xuse->newer);
 
 	    if (xuse->older != FT_UINT_MAX) {
 		xtmp = (XftGlyphUsage *) font->glyphs[xuse->older];
@@ -1014,7 +1015,7 @@ XftCharIndex (Display	    *dpy,
 }
 
 /*
- * Remove glyph(s) from the font to reduce memory-usage. 
+ * Remove glyph(s) from the font to reduce memory-usage.
  */
 _X_HIDDEN void
 _XftFontUncacheGlyph (Display *dpy, XftFont *pub)
@@ -1087,7 +1088,7 @@ _XftFontManageMemory (Display *dpy, XftFont *pub)
 	if (XftDebug() & XFT_DBG_CACHE)
 	{
 	    if (font->glyph_memory > font->max_glyph_memory)
-		printf ("Reduce memory for font 0x%lx from %ld to %ld\n",
+		printf ("Reduce memory for font 0x%lx from %lu to %lu\n",
 			font->glyphset ? font->glyphset : (unsigned long) font,
 			font->glyph_memory, font->max_glyph_memory);
 	}
