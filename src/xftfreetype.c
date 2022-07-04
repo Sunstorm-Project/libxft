@@ -1052,7 +1052,7 @@ XftFontDestroy (Display *dpy, XftFont *public)
 {
     XftDisplayInfo  *info = _XftDisplayInfoGet (dpy, False);
     XftFontInt	    *font = (XftFontInt *) public;
-    int		    i;
+    FT_UInt	    i;
 
     /* note reduction in memory use */
     if (info)

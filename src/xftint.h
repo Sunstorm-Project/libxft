@@ -301,6 +301,7 @@ extern XftDisplayInfo	*_XftDisplayInfo;
 #define XFT_DBG_CACHE	128
 #define XFT_DBG_CACHEV	256
 #define XFT_DBG_MEMORY	512
+#define XFT_DBG_USAGE	1024
 
 /*
  * Categories for memory allocation.
