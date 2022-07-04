@@ -1031,7 +1031,18 @@ _XftFontUncacheGlyph (Display *dpy, XftFont *pub)
     if (XftDebug() & XFT_DBG_CACHE)
 	_XftFontValidateMemory (dpy, pub);
 
-    if (font->use_free_glyphs)
+    if (font->track_mem_usage)
+    {
+	/*
+	 * Remove the oldest glyph from the font.
+	 */
+	if (font->newest != FT_UINT_MAX) {
+	    XftGlyphUsage *xuse = (XftGlyphUsage *) font->glyphs[font->newest];
+	    if ((glyphindex = xuse->newer) != FT_UINT_MAX)
+		XftFontUnloadGlyphs (dpy, pub, &glyphindex, 1);
+	}
+    }
+    else if (font->use_free_glyphs)
     {
 	/*
 	 * Pick a random glyph from the font and remove it from the cache
