@@ -576,6 +576,14 @@ XFT_MAX_UNREF_FONTS
 (maxunreffonts).
 This is the maximum number of unreferenced fonts
 (default: 16).
+.TP 5
+XFT_TRACK_MEM_USAGE	
+(trackmemusage).
+When true,
+.B Xft
+tracks usage of glyph memory to improve performance when
+deciding which to unload when the maximum amount of glyph memory is reached
+(default: false).
 .RE
 .IP
 .B Xft
@@ -1094,7 +1102,6 @@ and returns True.
 If
 .BR XAllocColor ()
 fails,
-.BR
 .BR XftColorAllocValue ()
 returns False and does not modify the result.
 .RE
@@ -1763,6 +1770,9 @@ shows details about managing glyph cached-memory
 .TP 5
 512
 shows a report on memory-usage
+.TP 5
+1024
+shows details on extended management of glyph cached-memory
 .\" *************************************************************************
 .SH COMPATIBILITY
 As of version 2 (May 2002),
