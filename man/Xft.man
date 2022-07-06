@@ -1814,6 +1814,8 @@ placed in the the list of returned patterns when listing fonts.
 .\" .SS "Xft 1.x Functions"
 .SH AUTHOR
 Keith Packard
+.br
+Thomas E. Dickey (performance improvements)
 .SH "SEE ALSO"
 .I Fontconfig Developers Reference
 .br

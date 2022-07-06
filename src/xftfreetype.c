@@ -133,7 +133,7 @@ _XftUncacheFiles (void)
     XftFtFile	*f;
     while ((n = _XftNumFiles ()) > XftMaxFreeTypeFiles)
     {
-	f = _XftNthFile (rand () % n);
+	f = _XftNthFile (n ? (rand () % n) : 0);
 	if (f)
 	{
 	    if (XftDebug() & XFT_DBG_REF)
@@ -870,7 +870,6 @@ XftFontOpenInfo (Display	*dpy,
     }
     else
     {
-	num_unicode = 0;
 	hash_value = 0;
 	rehash_value = 0;
     }

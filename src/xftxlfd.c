@@ -89,8 +89,6 @@ XftXlfdParse (const char *xlfd_orig, FcBool ignore_scalable _X_UNUSED, FcBool co
     const char	*family;
     const char	*weight_name;
     const char	*slant;
-    const char	*registry;
-    const char	*encoding;
     char	*save;
     int		pixel;
     int		point;
@@ -113,9 +111,9 @@ XftXlfdParse (const char *xlfd_orig, FcBool ignore_scalable _X_UNUSED, FcBool co
     if (!(xlfd = XftGetInt (++xlfd, &resy))) return NULL;
     if (!(xlfd = strchr (/* spacing = */ ++xlfd, '-'))) return NULL;
     if (!(xlfd = strchr (/* average_width = */ ++xlfd, '-'))) return NULL;
-    if (!(xlfd = strchr (registry = ++xlfd, '-'))) return NULL;
+    if (!(xlfd = strchr (/* registry = */ ++xlfd, '-'))) return NULL;
     /* make sure no fields follow this one */
-    if ((xlfd = strchr (encoding = ++xlfd, '-'))) return NULL;
+    if ((/* xlfd = */ strchr (/* encoding = */ ++xlfd, '-'))) return NULL;
 
     if (!pixel)
 	return NULL;

@@ -436,7 +436,7 @@ static CARD32
 fbOver24 (CARD32 x, CARD32 y)
 {
     CARD16  a = (CARD16)(~x >> 24);
-    CARD16  t;
+    CARD16  t = 0;
     CARD32  m,n,o;
 
     m = XftOverU(x,y,0,a,t);

@@ -543,9 +543,6 @@ XftFontLoadGlyphs (Display	    *dpy,
 	    bottom = (int)FLOOR( glyphslot->metrics.horiBearingY - glyphslot->metrics.height );
 	}
 
-	width = TRUNC(right - left);
-	height = TRUNC( top - bottom );
-
 	/*
 	 * Clip charcell glyphs to the bounding box
 	 * XXX transformed?
@@ -563,7 +560,6 @@ XftFontLoadGlyphs (Display	    *dpy,
 			adjust = top;
 		    top -= adjust;
 		    bottom -= adjust;
-		    height = font->public.max_advance_width;
 		}
 	    }
 	    else
@@ -577,7 +573,6 @@ XftFontLoadGlyphs (Display	    *dpy,
 			adjust = left;
 		    left -= adjust;
 		    right -= adjust;
-		    width = font->public.max_advance_width;
 		}
 	    }
 	}
