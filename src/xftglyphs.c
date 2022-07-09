@@ -31,14 +31,14 @@
 
 typedef double m3x3[3][3];
 
-static inline void
+static void
 m3x3_uniform(m3x3 m)
 {
     m[0][0] = m[1][1] = m[2][2] = 1.0;
     m[0][1] = m[1][0] = m[0][2] = m[1][2] = m[2][0] = m[2][1] = 0;
 }
 
-static inline void
+static void
 m3x3_transform(FT_Vector *v, m3x3 m)
 {
     double x, y;
@@ -49,7 +49,7 @@ m3x3_transform(FT_Vector *v, m3x3 m)
     v->y = (FT_Pos)(x * m[1][0] + y * m[1][1] + m[1][2] + 0.5);
 }
 
-static inline void
+static void
 m3x3_invert(m3x3 m, m3x3 mi)
 {
     double det;
