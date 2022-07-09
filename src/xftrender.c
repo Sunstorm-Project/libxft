@@ -156,15 +156,10 @@ XftGlyphRender (Display		*dpy,
         glyph = font->glyphs[wire];
 	if (glyph->picture)
 	{
-	    _XftCompositeString(dpy, op, src, dst, font->format, font->glyphset,
-	                        srcx, srcy, x, y, width, chars, j);
-	    XRenderComposite(dpy, PictOpOver, glyph->picture, None,
-	                     dst, 0, 0, 0, 0, dstx, dsty - glyph->metrics.y,
-	                     glyph->metrics.width, glyph->metrics.height);
-
+	    _XftCompositeString(dpy, op, src, dst, font->format, font->glyphset, srcx, srcy, x, y, width, chars, j);
+	    XRenderComposite(dpy, PictOpOver, glyph->picture, None, dst, 0, 0, 0, 0, dstx - glyph->metrics.x, dsty - glyph->metrics.y, glyph->metrics.width, glyph->metrics.height);
 	    dstx += glyph->metrics.xOff;
 	    dsty += glyph->metrics.yOff;
-
 	    x = dstx;
 	    y = dsty;
 	    j = 0;
@@ -388,8 +383,10 @@ XftGlyphSpecRender (Display		    *dpy,
 	    {
                 XRenderComposite(dpy, PictOpOver, glyph->picture, None,
                                  dst, 0, 0, 0, 0,
-                                 glyphs[i].x, glyphs[i].y - glyph->metrics.y,
-                                 glyph->metrics.width, glyph->metrics.height);
+                                 glyphs[i].x - glyph->metrics.x,
+                                 glyphs[i].y - glyph->metrics.y,
+                                 glyph->metrics.width,
+                                 glyph->metrics.height);
                 continue;
 	    }
 	    if (!i || x != glyphs[i].x || y != glyphs[i].y)
@@ -674,8 +671,10 @@ XftGlyphFontSpecRender (Display			    *dpy,
 	    {
                 XRenderComposite(dpy, PictOpOver, glyph->picture, None,
                                  dst, 0, 0, 0, 0,
-                                 glyphs[i].x, glyphs[i].y - glyph->metrics.y,
-                                 glyph->metrics.width, glyph->metrics.height);
+                                 glyphs[i].x - glyph->metrics.x,
+                                 glyphs[i].y - glyph->metrics.y,
+                                 glyph->metrics.width,
+                                 glyph->metrics.height);
                 continue;
 	    }
 	    if (!i || pub != prevPublic || x != glyphs[i].x || y != glyphs[i].y)
