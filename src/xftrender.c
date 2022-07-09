@@ -154,6 +154,8 @@ XftGlyphRender (Display		*dpy,
 	if (wire >= (Glyph) font->num_glyphs || !font->glyphs[wire])
 	    wire = 0;
         glyph = font->glyphs[wire];
+	if (glyph == NULL)
+	    continue;
 	if (glyph->picture)
 	{
 	    _XftCompositeString(dpy, op, src, dst, font->format, font->glyphset, srcx, srcy, x, y, width, chars, j);
