@@ -494,10 +494,11 @@ XftFontInfoFill (Display *dpy, _Xconst FcPattern *pattern, XftFontInfo *fi)
     mid = 1;
     while (FcPatternGetMatrix (pattern, FC_MATRIX, mid, &font_matrix) == FcResultMatch) {
 	FcMatrixInit(&fm1);
-	fm1.xx = fi->matrix.xx / (double) 0x10000L;
-	fm1.yy = fi->matrix.yy / (double) 0x10000L;
-	fm1.xy = fi->matrix.xy / (double) 0x10000L;
-	fm1.yx = fi->matrix.yx / (double) 0x10000L;
+#define PreScale(value) ((double) (value) / (double) 0x10000L)
+	fm1.xx = PreScale(fi->matrix.xx);
+	fm1.yy = PreScale(fi->matrix.yy);
+	fm1.xy = PreScale(fi->matrix.xy);
+	fm1.yx = PreScale(fi->matrix.yx);
 	FcMatrixMultiply(&fm1, font_matrix, &fm1);
 	fi->matrix.xx = (FT_Fixed)(0x10000L * fm1.xx);
 	fi->matrix.yy = (FT_Fixed)(0x10000L * fm1.yy);
