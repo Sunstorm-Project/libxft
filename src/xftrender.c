@@ -365,7 +365,7 @@ XftGlyphSpecRender (Display		    *dpy,
     }
 
     elts = elts_local;
-    if (!font->info.color && nelt > NUM_ELT_LOCAL)
+    if (nelt > NUM_ELT_LOCAL)
     {
 	elts = AllocGlyphElt8Array (nelt);
 	if (!elts)
