@@ -1245,8 +1245,11 @@ XftFontCheckGlyph (Display	*dpy,
     /*
      * Make unloading faster by moving newly-referenced glyphs to the front
      * of the list, leaving the less-used glyphs on the end.
+     *
+     * If the glyph is zero, the older/newer data may not have been set.
      */
-    if (font->track_mem_usage
+    if (glyph != 0
+     && font->track_mem_usage
      && font->total_inuse > 10
      && font->newest != FT_UINT_MAX
      && font->newest != glyph)
