@@ -1,0 +1,7 @@
+PKG=SSTxft
+NAME=libXft - X Free-Type interface library
+VERSION=2.3.8
+ARCH=sparc
+CATEGORY=application
+BASEDIR=/
+VENDOR=SST

@@ -1,0 +1,7 @@
+pkg_code=SSTxft
+display_name=libXft
+description=Client-side font rendering using FreeType + Render extension
+category=libraries
+homepage=https://www.x.org/
+
+expected_outputs=library,headers

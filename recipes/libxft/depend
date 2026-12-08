@@ -1,0 +1,7 @@
+P SSTlsolc  libsolcompat
+P SSTxrnd   libxrender
+P SSTft2    freetype2
+P SSTfcfg   fontconfig
+P SSTzlib   zlib (transitive via freetype2.pc Requires.private)
+P SSTlpng   libpng (transitive via freetype2.pc Requires.private)
+P SSTexpat  expat (transitive via fontconfig.pc Requires.private)
